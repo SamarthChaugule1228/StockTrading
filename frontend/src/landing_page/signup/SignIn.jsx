@@ -13,12 +13,12 @@ const SignIn = () => {
     e.preventDefault();
     try {
       setLoggingIn(true);
-      const response = await axios.post("http://localhost:3002/login", {
+      const response = await axios.post("http://stocktrading-backend-env.eba-xpehgraj.eu-north-1.elasticbeanstalk.com/login", {
         email,
         password,
       });
       if (response.status===201) {
-        window.location.href = "http://localhost:3000";
+        window.location.href = "http://stocktrading-backend-env.eba-xpehgraj.eu-north-1.elasticbeanstalk.com/";
       }
     console.log(response);
       setLoggingIn(false);

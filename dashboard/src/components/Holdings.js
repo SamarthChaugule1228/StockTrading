@@ -8,7 +8,7 @@ const Holdings = () => {
   const [holdings,setAllHoldings] = useState([]);
   
   useEffect(() => {
-    axios.get("http://localhost:3002/allHoldings").then((res) => {
+    axios.get("http://stocktrading-backend-env.eba-xpehgraj.eu-north-1.elasticbeanstalk.com/allHoldings").then((res) => {
       setAllHoldings(res.data);
     })
   },[])

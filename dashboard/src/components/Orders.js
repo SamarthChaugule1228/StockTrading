@@ -6,11 +6,9 @@ const Orders = () => {
   const [orders,setAllorders] = useState([]);
   
   useEffect(() => {
-    axios.get("http://localhost:3002/allOrders").then((res) => {
-
+    axios.get("http://stocktrading-backend-env.eba-xpehgraj.eu-north-1.elasticbeanstalk.com/allOrders").then((res) => {
       setAllorders(res.data);
       console.log(res);
-      
     })
   },[])
   return (

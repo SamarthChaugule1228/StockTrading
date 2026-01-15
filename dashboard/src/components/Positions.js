@@ -7,7 +7,7 @@ const Positions = () => {
   const [positions,setAllpositions] = useState([]);
   
   useEffect(() => {
-    axios.get("http://localhost:3002/allPositions").then((res) => {
+    axios.get("http://stocktrading-backend-env.eba-xpehgraj.eu-north-1.elasticbeanstalk.com/allPositions").then((res) => {
       setAllpositions(res.data);
     })
   },[])

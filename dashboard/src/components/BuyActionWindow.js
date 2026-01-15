@@ -13,7 +13,7 @@ const BuyActionWindow = ({ uid }) => {
   const { closeBuyWindow } = useContext(GeneralContext);
 
   const handleBuyClick = () => {
-    axios.post("http://localhost:3002/newOrder", {
+    axios.post("http://stocktrading-backend-env.eba-xpehgraj.eu-north-1.elasticbeanstalk.com/newOrder", {
       name: uid,
       qty: stockQuantity,
       price: stockPrice,
