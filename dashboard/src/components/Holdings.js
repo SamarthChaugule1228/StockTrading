@@ -1,6 +1,8 @@
 import React,{useState,useEffect} from "react";
 
 import axios from "axios";
+import {BASE_URL} from '../config';
+
 import { VerticalGraph } from "./VerticalGraph";
 
 const Holdings = () => {
@@ -8,7 +10,7 @@ const Holdings = () => {
   const [holdings,setAllHoldings] = useState([]);
   
   useEffect(() => {
-    axios.get("http://localhost:3002/allHoldings").then((res) => {
+    axios.get(`${BASE_URL}/allHoldings`).then((res) => {
       setAllHoldings(res.data);
     })
   },[])

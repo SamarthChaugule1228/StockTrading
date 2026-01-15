@@ -1,5 +1,5 @@
 import React,{useState,useEffect} from "react";
-
+import {BASE_URL} from '../config';
 import axios from "axios";
 
 const Positions = () => {
@@ -7,7 +7,7 @@ const Positions = () => {
   const [positions,setAllpositions] = useState([]);
   
   useEffect(() => {
-    axios.get("http://localhost:3002/allPositions").then((res) => {
+    axios.get(`${BASE_URL}/allPositions`).then((res) => {
       setAllpositions(res.data);
     })
   },[])

@@ -1,12 +1,12 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-
+import { BASE_URL } from '../config';
 const Orders = () => {
   const [orders,setAllorders] = useState([]);
   
   useEffect(() => {
-    axios.get("http://localhost:3002/allOrders").then((res) => {
+    axios.get(`${BASE_URL}/allOrders`).then((res) => {
 
       setAllorders(res.data);
       console.log(res);

@@ -1,8 +1,8 @@
 import React, { useContext, useState } from "react";
 import { Link } from "react-router-dom";
-
 import axios from "axios";
 
+import { BASE_URL } from "../config";
 import GeneralContext from "./GeneralContext";
 
 import "./BuyActionWindow.css";
@@ -12,15 +12,20 @@ const BuyActionWindow = ({ uid }) => {
   const [stockPrice, setStockPrice] = useState(0.0);
   const { closeBuyWindow } = useContext(GeneralContext);
 
-  const handleBuyClick = () => {
-    axios.post("http://localhost:3002/newOrder", {
-      name: uid,
-      qty: stockQuantity,
-      price: stockPrice,
-      mode: "BUY",
-    });
+  const handleBuyClick = async () => {
+    try {
+      await axios.post(`${BASE_URL}/newOrder`, {
+        name: uid,
+        qty: Number(stockQuantity),
+        price: Number(stockPrice),
+        mode: "BUY",
+      });
 
-    closeBuyWindow();
+      closeBuyWindow();
+    } catch (error) {
+      console.log("❌ Order failed:", error);
+      alert("Order Failed! Please try again.");
+    }
   };
 
   const handleCancelClick = () => {
@@ -41,6 +46,7 @@ const BuyActionWindow = ({ uid }) => {
               value={stockQuantity}
             />
           </fieldset>
+
           <fieldset>
             <legend>Price</legend>
             <input
@@ -61,6 +67,7 @@ const BuyActionWindow = ({ uid }) => {
           <Link className="btn btn-blue" onClick={handleBuyClick}>
             Buy
           </Link>
+
           <Link to="" className="btn btn-grey" onClick={handleCancelClick}>
             Cancel
           </Link>
