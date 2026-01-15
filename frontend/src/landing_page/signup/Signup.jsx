@@ -1,44 +1,45 @@
 import React, { useState } from "react";
 import axios from "axios";
-import { Link } from 'react-router-dom';
+import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
+import { BASE_URL } from "../config"; // ✅ import BASE_URL
 
 const SignUp = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [username, setUsername] = useState("");
   const [message, setMessage] = useState("");
-  const [loggingIn,setLoggingIn] = useState(false);
+  const [loggingIn, setLoggingIn] = useState(false);
 
   const [cursorStyle, setCursorStyle] = useState("default");
   const navigate = useNavigate();
 
   const handleSignUp = async (e) => {
     e.preventDefault();
+
     try {
       setLoggingIn(true);
-      const response = await axios.post("http://localhost:3002/signup", {
-        email,
-        password,
-        username,
-      });
-      if (response.status===201) {
-        navigate("/signin");
-      }
-      if (response.status===200) {
-        setMessage(response.data.message);
-        setTimeout(() => {
-          setMessage("")
-        },10000)
-      }
+
+      const response = await axios.post(
+        `${BASE_URL}/signup`,
+        { email, password, username },
+        { withCredentials: true }
+      );
+
       setLoggingIn(false);
       setMessage(response.data.message);
-        setTimeout(() => {
-          setMessage("")
-        },10000)
 
+      setTimeout(() => {
+        setMessage("");
+      }, 10000);
+
+      // ✅ If signup success, go to signin page
+      if (response.status === 201) {
+        navigate("/signin");
+      }
     } catch (error) {
       console.error(error);
+      setLoggingIn(false);
       setMessage("Sign Up failed!");
     }
   };
@@ -46,13 +47,10 @@ const SignUp = () => {
   return (
     <div className="container text-center p-5">
       <div className="row">
-        <h1
-          className=" "
-          style={{ fontSize: "3rem", opacity: "0.85", marginTop: "5rem" }}
-        >
-          {" "}
+        <h1 style={{ fontSize: "3rem", opacity: "0.85", marginTop: "5rem" }}>
           Open a free demat and trading account
         </h1>
+
         <h3
           style={{
             opacity: "0.85",
@@ -66,6 +64,7 @@ const SignUp = () => {
           investors and traders
         </h3>
       </div>
+
       <div className="row p-5">
         <div className="col-6 p-5">
           <img
@@ -74,6 +73,7 @@ const SignUp = () => {
             alt="logo"
           />
         </div>
+
         <div className="col-6">
           <h2
             className="p-3 mt-5"
@@ -81,55 +81,63 @@ const SignUp = () => {
               opacity: "0.92",
               fontSize: "1.9rem",
               lineHeight: "0rem",
-              marginTop: "",
               fontWeight: "550",
             }}
           >
             Signup now
           </h2>
-          <Link to="/signin"
+
+          <Link
+            to="/signin"
             onMouseEnter={() => setCursorStyle("pointer")}
             onMouseLeave={() => setCursorStyle("default")}
             style={{
               opacity: "0.85",
               fontSize: "1.2rem",
-              lineHeight: "",
-              marginBottom: "3rem",
               fontWeight: "400",
-              cursor: cursorStyle 
+              cursor: cursorStyle,
             }}
             className="mb-5"
           >
-            {" "}
             Have an account?{" "}
-            <span style={{ color: "blue", opacity: "0.7" }}>
-              Sign In ...
-            </span>{" "}
+            <span style={{ color: "blue", opacity: "0.7" }}>Sign In ...</span>
           </Link>
-          <form onSubmit={handleSignUp} style={{  marginTop:"3rem",  display:"flex",flexDirection:"column",justifyContent:"center",alignContent:"center",width:"17rem",gap:"0.8rem" ,marginLeft:"8.5rem"}}>
-            <input 
-            style={{
-              border: "1px solid black",  
-              borderRadius: "5px",
-              height:"2.3rem", 
-              marginLeft:"1rem"      ,
-              padding:"1rem"
 
+          <form
+            onSubmit={handleSignUp}
+            style={{
+              marginTop: "3rem",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignContent: "center",
+              width: "17rem",
+              gap: "0.8rem",
+              marginLeft: "8.5rem",
             }}
+          >
+            <input
+              style={{
+                border: "1px solid black",
+                borderRadius: "5px",
+                height: "2.3rem",
+                marginLeft: "1rem",
+                padding: "1rem",
+              }}
               type="email"
               placeholder="  Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className=""
             />
+
             <input
               style={{
-                border: "1px solid black",  
+                border: "1px solid black",
                 borderRadius: "5px",
-                height:"2.3rem"   ,
-                marginLeft:"1rem"       ,
-                padding:"1rem"
+                height: "2.3rem",
+                marginLeft: "1rem",
+                padding: "1rem",
               }}
               type="text"
               placeholder="  Username"
@@ -137,13 +145,14 @@ const SignUp = () => {
               onChange={(e) => setUsername(e.target.value)}
               required
             />
+
             <input
               style={{
-                border: "1px solid black",  
+                border: "1px solid black",
                 borderRadius: "5px",
-                height:"2.3rem"     ,
-                marginLeft:"1rem"     ,
-                padding:"1rem"
+                height: "2.3rem",
+                marginLeft: "1rem",
+                padding: "1rem",
               }}
               type="password"
               placeholder="  Password"
@@ -151,20 +160,27 @@ const SignUp = () => {
               onChange={(e) => setPassword(e.target.value)}
               required
             />
-            
+
             {message && (
-              <div className="" style={{color:"red",opacity:"0.85"}}>
-                {message}
-              </div>
+              <div style={{ color: "red", opacity: "0.85" }}>{message}</div>
             )}
 
-            <button type="submit" className='opacity-75 p-2 mt-3 btn btn-primary fs-5 mb-5' style={{width:"110%",margin:"0 auto"}}>
-             {loggingIn ? <i class="fa-solid fa-spinner fa-spin"></i> : "Sign up ..."} 
+            <button
+              type="submit"
+              className="opacity-75 p-2 mt-3 btn btn-primary fs-5 mb-5"
+              style={{ width: "110%", margin: "0 auto" }}
+              disabled={loggingIn}
+            >
+              {loggingIn ? (
+                <i className="fa-solid fa-spinner fa-spin"></i>
+              ) : (
+                "Sign up ..."
+              )}
             </button>
-            
           </form>
         </div>
       </div>
+
       <div className="row small text-muted lh-1">
         <p>
           I authorise Zerodha to contact me even if my number is registered on
